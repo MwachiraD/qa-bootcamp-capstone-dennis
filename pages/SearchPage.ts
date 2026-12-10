@@ -22,10 +22,19 @@ export class SearchPage {
     }
 
     async search(searchTerm: string) {
-        await this.searchInput.fill(searchTerm);
-        await this.clickSearch.click();
-        await expect(this.productNames.first()).toBeVisible();
-    }
+    await this.searchInput.fill(searchTerm);
+
+    const responsePromise = this.page.waitForResponse(response =>
+        response.url().includes('/products/search') &&
+        response.request().method() === 'GET' &&
+        response.ok()
+    );
+
+    await this.clickSearch.click();
+    await responsePromise;
+
+    await expect(this.productNames.first()).toBeVisible();
+}
     async selectHandTools() {
         
     await expect(this.handToolsCheckbox).toHaveCount(1);
