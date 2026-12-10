@@ -53,44 +53,47 @@ Testing will focus on the Release 2.4 product search, category filtering, price 
 
 ## 3. Assumptions
 
-The following working assumptions require confirmation from the product owner.
+The product owner's answers have confirmed several expected behaviours. The remaining undecided areas are documented as working assumptions and will not be treated as confirmed requirements.
 
-### Search
+### Confirmed product-owner requirements
+
+| Topic | Confirmed requirement |
+|---|---|
+| Partial names | Search must return products whose names contain the entered search term anywhere in the name. |
+| Letter case | Search must be case-insensitive. |
+| Empty search | An empty search must display the full catalogue. |
+| Extra spaces | Leading and trailing spaces must be ignored. |
+| Special characters | Special characters must be treated as plain text and must never break the page. |
+| No matches | A clear no-results message must be displayed; the page must never be blank. |
+| Combined filters | Search, category and price filters must work together, with all selected conditions applied. |
+| Price boundaries | Both minimum and maximum price boundaries must be inclusive. |
+| Sorting with filters | Sorting must preserve the active search and filter conditions. |
+| Sorting across results | Sorting must apply to all matching results, not only the currently visible page. |
+| Response time | Search and filtering should respond within approximately 2 seconds under normal conditions. |
+
+### Remaining assumptions
 
 | Topic | Working assumption |
 |---|---|
-| Partial names | Product names containing the entered search term should be returned. |
-| Letter case | Search should be case-insensitive. |
-| Extra spaces | Leading and trailing spaces should not prevent matching. |
-| No matches | A clear no-results message should be displayed. |
+| Categories | Only one category can be selected at a time until confirmed otherwise. |
+| Name sorting | Name sorting supports A–Z and Z–A, based on the available requirements and API documentation. |
+| Price sorting | Price sorting supports lowest-to-highest and highest-to-lowest, based on the available requirements and API documentation. |
+| Default order | The default product order will be observed and documented; the expected default has not been specified. |
+| Equal-price products | Products with identical prices may appear in either order because the product owner has not specified a tie-breaking rule. |
+| Product details | Product name and price should be visible; whether additional product details are required has not been decided. |
+| Maximum search length | No maximum search length has been specified. |
 
-### Filters
+### Undecided scope areas
 
-| Topic | Working assumption |
+| Topic | Current position |
 |---|---|
-| Categories | One category can be selected at a time. |
-| Combined filters | Category and price filters can be combined; every result must satisfy both. |
-| Price boundaries | Products at exactly the minimum or maximum price should be included. |
-| No filter matches | A clear no-results message should be displayed. |
+| Mobile testing | Not decided by the product owner; excluded from this release's planned coverage. |
+| Accessibility testing | Not decided by the product owner; excluded from this release's planned coverage. |
+| Eco-friendly/CO2 filtering | Not included in the stated Release 2.4 requirements; remains outside scope. |
 
-### Sorting
+### Additional clarification needed
 
-| Topic | Working assumption |
-|---|---|
-| Name sorting | Name sorting supports A-Z and Z-A. |
-| Price sorting | Price sorting supports lowest-to-highest and highest-to-lowest. |
-| Sorting with search or filters | Sorting should reorder matching results without clearing or removing active conditions. |
-| Default order | Record the current behaviour and confirm the expected default with the product owner. |
-
-### Display and performance
-
-| Topic | Working assumption |
-|---|---|
-| Response time | Record observed response times; confirm the pass/fail threshold with the product owner. |
-| Product details | Product name and price should be visible; confirm whether additional details are required. |
-| Eco-friendly/CO2 filtering | This remains outside scope unless the product owner confirms otherwise. |
-
-These assumptions will be reviewed against the product owner's answers.
+The product owner did not specify how the application should handle a price range where the minimum is greater than the maximum. This will be recorded as an unresolved requirement.
 
 ---
 
