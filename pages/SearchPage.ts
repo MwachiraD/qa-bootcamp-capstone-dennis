@@ -24,6 +24,7 @@ export class SearchPage {
     async search(searchTerm: string) {
         await this.searchInput.fill(searchTerm);
         await this.clickSearch.click();
+        await expect(this.productNames.first()).toBeVisible();
     }
     async selectHandTools() {
         
@@ -65,6 +66,11 @@ async verifyProductPrices(minPrice: number, maxPrice: number) {
         expect(price).toBeGreaterThanOrEqual(minPrice);
         expect(price).toBeLessThanOrEqual(maxPrice);
     }
+}
+
+    async getProductNames(): Promise<string[]> {
+    const names = await this.productNames.allTextContents();
+    return names.map(name => name.trim());
 }
 }
 
