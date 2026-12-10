@@ -10,8 +10,10 @@ test('TS05 - ignores leading and trailing spaces in search', async ({ page }) =>
     const normalResults = await searchPage.getProductNames();
 
     await searchPage.search('  Pliers  ');
-    const spacedResults = await searchPage.getProductNames();
-
     expect(normalResults.length).toBeGreaterThan(0);
-    expect(spacedResults).toEqual(normalResults);
+
+await expect.poll(
+    async () => await searchPage.getProductNames(),
+    { timeout: 15000 }
+).toEqual(normalResults);
 });
