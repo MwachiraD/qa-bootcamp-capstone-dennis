@@ -35,7 +35,7 @@ export class SearchPage {
     
 }
 
-   async setPriceRange(minPrice: number, maxPrice: number) {
+  async setPriceRange(minPrice: number, maxPrice: number) {
     const currentMin = Number(
         await this.minPriceSlider.getAttribute('aria-valuenow')
     );
