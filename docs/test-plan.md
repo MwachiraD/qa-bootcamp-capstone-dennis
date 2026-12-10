@@ -153,6 +153,15 @@ The scenario IDs are referenced in test results and defects.
 | TS17 | UI and API result consistency | 1. Search for the same term in the UI and API. 2. Collect the product names. 3. Compare the results. | The UI and API return equivalent matching products. | API documentation; assumption | UI + API | Yes |
 | TS18 | Response-time observation | 1. Perform a search. 2. Record the response time. 3. Apply category and price filters. 4. Record their response times. | Results load within the target once confirmed by the product owner. | Product owner, pending | UI + API | No initially |
 
+### Execution results
+
+| Scenario | Execution result | Evidence |
+|---|---|---|
+| TS02 – Partial name search (API) | Passed | Test output |
+| TS05 – Leading/trailing spaces (UI) | Passed, based on your report | Test output |
+| TS08 – Inclusive price boundaries (API) | Pending confirmation | Test output |
+| TS09 – Category + price (UI) | Passed — 5 repeated runs | Test output |
+
 ### Scenario notes
 
 - Product data will be identified dynamically because the catalogue changes.
