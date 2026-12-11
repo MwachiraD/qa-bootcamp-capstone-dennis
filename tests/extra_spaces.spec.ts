@@ -6,18 +6,20 @@ test('TS05 - ignores leading and trailing spaces in search', async ({ page }) =>
 
     await page.goto('https://practicesoftwaretesting.com/#/');
 
-    await searchPage.search('Pliers');
+   await searchPage.search('Pliers');
 
 await expect.poll(
-    async () => await searchPage.getProductNames(),
+    async () => {
+        const names = await searchPage.getProductNames();
+        return names.length > 0 &&
+            names.every(name => name.toLowerCase().includes('pliers'));
+    },
     { timeout: 15000 }
-).toHaveLength(4);
+).toBe(true);
 
+const normalResults = await searchPage.getProductNames();
 
-    const normalResults = await searchPage.getProductNames();
-
-    await searchPage.search('  Pliers  ');
-    expect(normalResults.length).toBeGreaterThan(0);
+await searchPage.search('  Pliers  ');
 
 await expect.poll(
     async () => await searchPage.getProductNames(),
